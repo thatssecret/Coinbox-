@@ -9,7 +9,10 @@ jobs:
         with: {node-version: 22}
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 21}
-      - run: unzip -o coinbox-project.zip
+      - run: |
+          ls *.zip
+          [ $(ls *.zip | wc -l) = 1 ] || { echo "Repo me sirf ek zip rakhein"; exit 1; }
+          unzip -o ./*.zip
       - run: npm install --legacy-peer-deps
       - run: npx cap add android
       - run: |
